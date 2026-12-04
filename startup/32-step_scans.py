@@ -55,6 +55,7 @@ def _get_v_with_dflt(sig, dflt):
 def E_Step_Scan(scan_title, *, operator, element, edge, detector, dwell_time=3, E_sections, step_size, num_scans):
 #def E_Step_Scan(dwell_time,*, scan_title = "abc",E_sections = [2700, 2800, 2900, 3200], step_size = [4, 1, 2], num_scans=2, element = 's'):
 
+    # Step motor position is a coeficient of bragg energy : XF:08BM-OP{DCM-Ax:Energy}Mtr.VAL
     e_back = yield from _get_v_with_dflt(mono.e_back, 1977.04)
     energy_cal = yield from _get_v_with_dflt(mono.cal, 0.40118)
     print(e_back,energy_cal)
