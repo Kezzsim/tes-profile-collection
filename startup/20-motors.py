@@ -27,6 +27,9 @@ class Mono(Device):
     linear = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Linear}Mtr")
     tilt = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Tilt}Mtr")
 
+    # DCM Bragg energy
+    bragg_energy = Cpt(EpicsMotor, "XF:08BM-OP{DCM-Ax:Energy}Mtr")
+
 
 mono = Mono(name="mono")
 #mono.energy.settle_time = 3
