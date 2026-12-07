@@ -315,6 +315,13 @@ def export_Esmart_step(scanID=-1, scan_iter=0):
         "derived_input": start["derived_input"],
     }
 
+    try:
+        dcm_config = run["primary"]["config"]["mono_bragg_energy"]
+        file_head["dcm_bragg_offset"] = float(dcm_config["mono_bragg_energy_bragg_offset"].read()[0])
+        file_head["dcm_ygap_offset"] = float(dcm_config["mono_bragg_energy_ygap_offset"].read()[0])
+    except KeyError:
+        pass  # older runs, before the DCM offsets were recorded
+
     filepath = os.path.expanduser(
         f"~/Users/Data/{start['operator']}/{dt.date().isoformat()}/E_step/"
         f"{start['scan_title']}-{start['scan_id']}-{start['operator']}-{dt.time().strftime('%H-%M-%S')}-{scan_iter}.cvs"
