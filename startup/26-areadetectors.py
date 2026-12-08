@@ -244,9 +244,6 @@ for cam in [cam6, cam7]:
 # Warm-up the hdf5 plugins:
 warmup_hdf5_plugins([cam6, cam7])
 
-sd.baseline.extend([cam6.roi1.size, cam6.roi1.min_xyz,
-                    cam6.roi2.size, cam6.roi2.min_xyz])
-
 '''
 import dask
 from area_detector_handlers.handlers import AreaDetectorHDF5Handler, H5PY_KEYERROR_IOERROR_MSG

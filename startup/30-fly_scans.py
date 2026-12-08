@@ -18,7 +18,7 @@ from bluesky.callbacks import LiveGrid
 
 # Add extra devices to the baseline.
 # Don't use the baseline decorator because it can create conflicts.
-sd.baseline.extend([mono, xy_stage])
+sd.baseline.extend([mono])
 
 # Testing VI with Yonghua
 
@@ -444,26 +444,11 @@ def E_fly(
 #    yield from bps.mv(xs.channel1.rois.roi01.bin_high, roi[1])
 #    yield from bps.sleep(0.5)
 
-    def _linear_to_energy(linear):
-        linear = np.asarray(linear)
-        return e_back / np.sin(
-            np.deg2rad(45)
-            + 0.5 * np.arctan((28.2474 - linear) / 35.02333)
-            + np.deg2rad(energy_cal) / 2
-        )
-
-    def _energy_to_linear(energy):
-        energy = np.asarray(energy)
-        return 28.2474 + 35.02333 * np.tan(
-            np.pi / 2 - 2 * np.arcsin(e_back / energy) + np.deg2rad(energy_cal)
-        )
 
     # get limits in linear parameters
-    l_start, l_stop = _energy_to_linear([start, stop])
-    l_step_size = np.diff(_energy_to_linear([start, start + step_size]))
+
 
     # scale to match motor resolution
-    lmres = yield from _get_v_with_dflt(mono.linear.mres, 0.0001666)
 
     prescale = int(np.floor((l_step_size / (5 * lmres))))
     a_l_step_size = prescale * (5 * lmres)

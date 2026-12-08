@@ -32,8 +32,8 @@ class Mono(Device):
     e_back = Cpt(EpicsSignal, "x08bm:E_back")
 
     # linear drive
-    linear = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Linear}Mtr")
-    tilt = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Tilt}Mtr")
+    #linear = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Linear}Mtr")
+    #tilt = Cpt(MresMotor, "XF:08BMA-OP{Mono:1-Ax:Tilt}Mtr")
 
     # DCM Bragg energy
     bragg_energy = Cpt(DCMEnergyMotor, "XF:08BM-OP{DCM-Ax:Energy}Mtr")
@@ -41,7 +41,7 @@ class Mono(Device):
 
 mono = Mono(name="mono")
 #mono.energy.settle_time = 3
-mono.linear.settle_time = 1
+#mono.linear.settle_time = 1
 #mono.settle_time = 1
 
 dtt = EpicsSignal("XF:08BM-CT{MC:06}Asyn.AOUT", name="dtt", string=True)
@@ -74,12 +74,6 @@ ssa.outboard.kind = "hinted"
 
 
 sd.baseline = [
-    toroidal_mirror.dsy,
-    toroidal_mirror.usy,
-    toroidal_mirror.dsh,
-    toroidal_mirror.ush,
-    ssa.inboard,
-    ssa.outboard,
 ]
 
 
